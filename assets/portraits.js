@@ -1,9 +1,7 @@
 const frame = document.querySelector('.portrait-frame');
-const toggle = document.querySelector('.portrait-toggle');
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 const original = frame.querySelector('img');
 let current = original;
-let paused = false;
 let timer;
 
 function showPortrait(next) {
@@ -21,26 +19,17 @@ function advancePortrait() {
 
 function updateRotation() {
   clearInterval(timer);
-  toggle.hidden = reducedMotion.matches;
   if (reducedMotion.matches) {
     showPortrait(original);
     return;
   }
-  if (document.hidden || paused) return;
+  if (document.hidden) return;
 
   // The template keeps alternate portraits off the network until rotation starts.
   const template = frame.querySelector('template');
   if (template) template.replaceWith(template.content);
-  timer = setInterval(advancePortrait, 4000);
+  timer = setInterval(advancePortrait, 3000);
 }
-
-toggle.addEventListener('click', () => {
-  paused = !paused;
-  toggle.classList.toggle('is-paused', paused);
-  toggle.title = paused ? 'Resume portrait rotation' : 'Pause portrait rotation';
-  toggle.setAttribute('aria-label', toggle.title);
-  updateRotation();
-});
 
 document.addEventListener('visibilitychange', updateRotation);
 reducedMotion.addEventListener('change', updateRotation);

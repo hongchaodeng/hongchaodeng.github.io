@@ -60,11 +60,6 @@ h1, h2, h3 { line-height: 1.16; text-wrap: balance; }
 .portrait-frame img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; }
 .portrait-frame .is-previous { opacity: 1; }
 .portrait-frame .is-current { z-index: 1; opacity: 1; transition: opacity 700ms ease-in-out; }
-.portrait-toggle { position: absolute; z-index: 1; right: 4%; bottom: 4%; width: 2rem; height: 2rem; border: 1px solid #f3eaf7; border-radius: 50%; background: #503360; color: white; cursor: pointer; }
-.portrait-toggle:not([hidden]) { display: grid; place-content: center; }
-.portrait-toggle:hover { background: #382443; }
-.portrait-toggle::before { content: ""; width: 0.3rem; height: 0.65rem; border-inline: 0.18rem solid currentColor; }
-.portrait-toggle.is-paused::before { width: 0; height: 0; margin-left: 0.15rem; border: solid transparent; border-width: 0.37rem 0 0.37rem 0.58rem; border-left-color: currentColor; }
 @media (prefers-reduced-motion: reduce) {
   .portrait-frame .is-current { transition: none; }
 }
@@ -133,7 +128,6 @@ h1, h2, h3 { line-height: 1.16; text-wrap: balance; }
   .hero-inner { grid-template-columns: 1fr; gap: 0; padding-block: 2.65rem 2.35rem; }
   .portrait { grid-row: 1; justify-self: start; width: 4.75rem; margin: 0.4rem 0 1.3rem 0.3rem; }
   .portrait-frame { border-width: 2px; }
-  .portrait-toggle { right: -2.6rem; bottom: 0; }
   .portrait::before { inset: -0.3rem; }
   .portrait::after { display: none; }
   .intro h1 { font-size: clamp(2.7rem, 10vw, 3.35rem); }
