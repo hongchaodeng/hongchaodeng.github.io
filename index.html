@@ -17,10 +17,20 @@ image: /assets/images/hongchao.jpg
       </div>
     </div>
     <div class="portrait">
-      <img src="{{ '/assets/images/hongchao.jpg' | relative_url }}" width="768" height="768" alt="Portrait of Hongchao Deng">
+      <div class="portrait-frame">
+        <img class="is-current" src="{{ '/assets/images/hongchao.jpg' | relative_url }}" width="768" height="768" alt="Portrait of Hongchao Deng">
+        <template>
+          {% assign styles = 'mosaic,oil,cyberpunk,ghibli' | split: ',' %}
+          {% for style in styles %}
+          <img src="{{ '/assets/images/hongchao-' | append: style | append: '.webp' | relative_url }}" width="720" height="720" alt="" decoding="async">
+          {% endfor %}
+        </template>
+      </div>
+      <button class="portrait-toggle" type="button" aria-label="Pause portrait rotation" title="Pause portrait rotation" hidden></button>
     </div>
   </div>
 </section>
+<script defer src="{{ '/assets/portraits.js' | relative_url }}"></script>
 
 <section class="work section" id="work" aria-labelledby="work-heading">
   <div class="content-wrap">
