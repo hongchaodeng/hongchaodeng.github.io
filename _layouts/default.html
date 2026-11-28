@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#644281">
+  {% seo %}
+  {% feed_meta %}
+  <link rel="icon" href="{{ '/assets/favicon.png' | relative_url }}" type="image/png">
+  <link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}">
+  {% if page.url == '/' %}<script defer src="{{ '/assets/navigation.js' | relative_url }}"></script>{% endif %}
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="monogram" href="{{ '/' | relative_url }}" aria-label="Hongchao Deng, home">hd<span>.</span></a>
+      <nav aria-label="Main navigation">
+        <a href="{{ '/' | relative_url }}#about"{% if page.url == '/' %} aria-current="location"{% endif %}>About</a>
+        <a href="{{ '/' | relative_url }}#work">Selected Work</a>
+        <a href="{{ '/' | relative_url }}#experience">Experience</a>
+        <a href="{{ '/' | relative_url }}#education">Education</a>
+        <a href="{{ '/writing/' | relative_url }}"{% if page.url == '/writing/' %} aria-current="page"{% elsif page.layout == 'post' %} aria-current="true"{% endif %}>Writing</a>
+      </nav>
+      <a class="resume-link" href="{{ site.resume | relative_url }}">{% include icon.html name="document" %} Résumé</a>
+    </div>
+  </header>
+  <main id="main" tabindex="-1">{{ content }}</main>
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <span>© {{ site.time | date: '%Y' }} {{ site.author }}</span>
+      <div><a href="{{ site.github_url }}">GitHub</a><a href="{{ site.linkedin_url }}">LinkedIn</a><a href="mailto:{{ site.email }}">Email</a></div>
+    </div>
+  </footer>
+</body>
+</html>

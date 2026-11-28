@@ -1,0 +1,20 @@
+title: Hongchao Deng
+author: Hongchao Deng
+tagline: AI infrastructure and distributed systems
+email: fengjingchao@gmail.com
+description: Hongchao Deng builds AI infrastructure and distributed systems. Selected work, experience, and writing on GPU scheduling, Ray, and Kubernetes.
+url: "https://hongchaodeng.github.io"
+baseurl: ""
+resume: /assets/hongchao-deng-resume.pdf
+github_url: https://github.com/hongchaodeng
+linkedin_url: https://www.linkedin.com/in/hongchao-deng
+plugins:
+  - jekyll-feed
+  - jekyll-seo-tag
+  - jekyll-redirect-from
+
+exclude:
+  - vendor/
+  - Gemfile
+  - Gemfile.lock
+  - README.md

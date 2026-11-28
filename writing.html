@@ -1,0 +1,18 @@
+---
+layout: default
+title: Writing
+description: Posts by Hongchao Deng.
+permalink: /writing/
+---
+<section class="reading-page">
+  <h1>Writing</h1>
+  <ul class="post-list">
+    {% for post in site.posts %}
+    <li>
+      <time class="period" datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: '%b %-d, %Y' }}</time>
+      <h2><a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a></h2>
+    </li>
+    {% endfor %}
+  </ul>
+  <a class="feed-link" href="{{ '/feed.xml' | relative_url }}">RSS feed</a>
+</section>

@@ -1,0 +1,28 @@
+- title: GPU scheduling for inference and training
+  organization: Luma Labs
+  period: 2026 – present
+  image: /assets/images/gpu.webp
+  description: I built GPU Insights to trace idle GPU hours back to workloads. An inference autoscaler cut costs by 40% against the previous baseline while keeping end-to-end wait times flat. I also built a Kueue-based system that lends freed GPUs to training jobs.
+  links:
+    - label: Kueue project
+      url: https://kueue.sigs.k8s.io/
+
+- title: Running Ray at scale
+  organization: Anyscale
+  period: 2023 – 2026
+  image: /assets/images/ray.webp
+  description: I contributed to Ray and built infrastructure to manage more than 10,000 Ray clusters across virtual machines, Kubernetes, and bare metal. I also worked with enterprise teams to get networking, identity, and storage working across clouds.
+  links:
+    - label: Ray on GitHub
+      url: https://github.com/ray-project/ray
+
+- title: The Kubernetes Operator pattern
+  organization: CoreOS
+  period: 2015 – 2018
+  image: /assets/images/operators.webp
+  description: I co-created the Operator pattern to bring the knowledge of a human operator into software. I led development of the etcd Operator, Vault Operator, and Operator Framework to help teams run stateful applications on Kubernetes.
+  links:
+    - label: Operator pattern
+      url: https://kubernetes.io/docs/concepts/extend-kubernetes/operator/
+    - label: etcd Operator
+      url: https://github.com/coreos/etcd-operator

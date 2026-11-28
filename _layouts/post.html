@@ -1,0 +1,9 @@
+---
+layout: default
+---
+<article class="reading-page">
+  <a class="back-link" href="{{ '/writing/' | relative_url }}">All writing</a>
+  <h1>{{ page.title | escape }}</h1>
+  <time class="period" datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: '%B %-d, %Y' }}</time>
+  <div class="prose">{{ content }}</div>
+</article>

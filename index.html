@@ -1,0 +1,70 @@
+---
+layout: default
+redirect_from: /about/
+image: /assets/images/hongchao.jpg
+---
+<section class="hero" id="about" aria-labelledby="name">
+  <div class="wrap hero-inner">
+    <div class="intro">
+      <h1 id="name">Hongchao Deng</h1>
+      <p class="role">Staff AI Infrastructure Engineer at <a href="https://lumalabs.ai/">Luma Labs</a></p>
+      <p>I build distributed systems for AI. At Luma, I work on how inference and training share GPUs, from finding idle capacity to deciding when it’s safe to scale down.</p>
+      <p>Previously, I built infrastructure for Ray at Anyscale, led Kubernetes scheduling at Alibaba, and co-created the Kubernetes Operator pattern at CoreOS.</p>
+      <div class="contact-links">
+        <a href="{{ site.github_url }}">{% include icon.html name="github" %} GitHub</a>
+        <a href="{{ site.linkedin_url }}">{% include icon.html name="linkedin" %} LinkedIn</a>
+        <a href="mailto:{{ site.email }}">{% include icon.html name="email" %} Email</a>
+      </div>
+    </div>
+    <div class="portrait">
+      <img src="{{ '/assets/images/hongchao.jpg' | relative_url }}" width="768" height="768" alt="Portrait of Hongchao Deng">
+    </div>
+  </div>
+</section>
+
+<section class="work section" id="work" aria-labelledby="work-heading">
+  <div class="content-wrap">
+    <h2 class="section-title" id="work-heading">Selected Work</h2>
+    {% for project in site.data.projects %}
+    <article class="project">
+      <img class="project-image" src="{{ project.image | relative_url }}" alt="" loading="lazy" width="720" height="480">
+      <div>
+        <p class="meta">{{ project.organization }} <span>·</span> {{ project.period }}</p>
+        <h3>{{ project.title }}</h3>
+        <p>{{ project.description }}</p>
+        <div class="project-links">
+          {% for link in project.links %}<a href="{{ link.url }}">{{ link.label }}</a>{% endfor %}
+        </div>
+      </div>
+    </article>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="experience section" id="experience" aria-labelledby="experience-heading">
+  <div class="content-wrap">
+    <h2 class="section-title" id="experience-heading">Experience</h2>
+    <ol class="timeline">
+      {% for job in site.data.experience %}
+      <li>
+        <span class="period">{{ job.period }}</span>
+        <div>
+          <h3>{{ job.company }}</h3>
+          <p class="job-role">{{ job.role }}</p>
+          <p>{{ job.description }}</p>
+        </div>
+      </li>
+      {% endfor %}
+    </ol>
+  </div>
+</section>
+
+<section class="section" id="education" aria-labelledby="education-heading">
+  <div class="content-wrap">
+    <h2 class="section-title" id="education-heading">Education</h2>
+    <div class="education-list">
+      <div><p class="period">2012 – 2014</p><h3>Carnegie Mellon University</h3><p>Master of Computer Science</p></div>
+      <div><p class="period">2008 – 2012</p><h3>Sun Yat-Sen University</h3><p>Bachelor of Computer Science</p></div>
+    </div>
+  </div>
+</section>

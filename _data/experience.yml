@@ -1,0 +1,24 @@
+- company: Luma Labs
+  period: 2026 – present
+  role: Staff AI Infrastructure Engineer
+  description: GPU fleet efficiency, inference autoscaling, and capacity sharing between inference and training.
+- company: Anyscale
+  period: 2023 – 2026
+  role: Staff Software Engineer
+  description: Open-source Ray and the infrastructure that runs distributed AI workloads in enterprise environments.
+- company: Stealth startup
+  period: 2022 – 2023
+  role: Founder & CTO
+  description: Built and launched a remote development platform for distributed applications.
+- company: Alibaba
+  period: 2018 – 2022
+  role: Staff Software Engineer
+  description: Led the Kubernetes scheduling team and scaled production clusters to 26,000 nodes for Double 11. Led work on the Open Application Model and KubeVela.
+- company: CoreOS
+  period: 2015 – 2018
+  role: Senior Software Engineer
+  description: As a Kubernetes core maintainer, improved scheduling performance by 14× and led large-scale scalability testing.
+- company: Cloudera
+  period: 2014 – 2015
+  role: Software Engineer
+  description: Contributed to Apache ZooKeeper as a project committer.
