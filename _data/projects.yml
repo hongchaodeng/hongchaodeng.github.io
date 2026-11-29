@@ -15,8 +15,8 @@
   image: /assets/images/ray.webp
   description: I contributed to Ray and built infrastructure to manage more than 10,000 Ray clusters across virtual machines, Kubernetes, and bare metal. I also worked with enterprise teams to get networking, identity, and storage working across clouds.
   links:
-    - label: Ray management on Anyscale
-      url: /work/ray-management-on-anyscale/
+    - label: Ray on Kubernetes
+      url: /work/ray-on-kubernetes/
     - label: IAM, networking, and storage for enterprise Ray
       url: /work/enterprise-ray/
 
