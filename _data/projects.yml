@@ -27,6 +27,6 @@
   description: I co-created the Operator pattern to bring the knowledge of a human operator into software. I led development of the etcd Operator, Vault Operator, and Operator Framework to help teams run stateful applications on Kubernetes.
   links:
     - label: Operator pattern
-      url: /work/operator-pattern/
+      url: https://kubernetes.io/docs/concepts/extend-kubernetes/operator/
     - label: etcd Operator
-      url: /work/etcd-operator/
+      url: https://github.com/coreos/etcd-operator
