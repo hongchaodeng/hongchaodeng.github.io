@@ -4,8 +4,10 @@
   image: /assets/images/gpu.webp
   description: I built GPU Insights to trace idle GPU hours back to workloads. An inference autoscaler cut costs by 40% against the previous baseline while keeping end-to-end wait times flat. I also built a Kueue-based system that lends freed GPUs to training jobs.
   links:
-    - label: Kueue project
-      url: https://kueue.sigs.k8s.io/
+    - label: Inference autoscaling
+      url: /work/inference-autoscaling/
+    - label: Resource sharing
+      url: /work/resource-sharing/
 
 - title: Running Ray at scale
   organization: Anyscale
@@ -13,8 +15,10 @@
   image: /assets/images/ray.webp
   description: I contributed to Ray and built infrastructure to manage more than 10,000 Ray clusters across virtual machines, Kubernetes, and bare metal. I also worked with enterprise teams to get networking, identity, and storage working across clouds.
   links:
-    - label: Ray on GitHub
-      url: https://github.com/ray-project/ray
+    - label: Ray management on Anyscale
+      url: /work/ray-management-on-anyscale/
+    - label: IAM, networking, and storage for enterprise Ray
+      url: /work/enterprise-ray/
 
 - title: The Kubernetes Operator pattern
   organization: CoreOS
@@ -23,6 +27,6 @@
   description: I co-created the Operator pattern to bring the knowledge of a human operator into software. I led development of the etcd Operator, Vault Operator, and Operator Framework to help teams run stateful applications on Kubernetes.
   links:
     - label: Operator pattern
-      url: https://kubernetes.io/docs/concepts/extend-kubernetes/operator/
+      url: /work/operator-pattern/
     - label: etcd Operator
-      url: https://github.com/coreos/etcd-operator
+      url: /work/etcd-operator/
