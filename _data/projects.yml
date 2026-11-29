@@ -6,8 +6,8 @@
   links:
     - label: Inference autoscaling
       url: /work/inference-autoscaling/
-    - label: Resource sharing
-      url: /work/resource-sharing/
+    - label: GPU fair sharing
+      url: /work/gpu-fair-sharing/
 
 - title: Running Ray at scale
   organization: Anyscale
