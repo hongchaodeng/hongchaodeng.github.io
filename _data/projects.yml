@@ -15,7 +15,7 @@
   image: /assets/images/ray.webp
   description: I contributed to Ray and built infrastructure to manage more than 10,000 Ray clusters across virtual machines, Kubernetes, and bare metal. I also worked with enterprise teams to get networking, identity, and storage working across clouds.
   links:
-    - label: Ray on GitHub
+    - label: Ray Project
       url: https://github.com/ray-project/ray
     - label: Enterprise Ray platform
       url: https://www.anyscale.com/
