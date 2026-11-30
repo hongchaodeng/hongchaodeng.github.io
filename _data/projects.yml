@@ -17,8 +17,6 @@
   links:
     - label: Ray Project
       url: https://github.com/ray-project/ray
-    - label: Enterprise Ray platform
-      url: https://www.anyscale.com/
     - label: Terraform for Anyscale Kubernetes
       url: https://github.com/anyscale/terraform-kubernetes-anyscale-foundation-modules
 
