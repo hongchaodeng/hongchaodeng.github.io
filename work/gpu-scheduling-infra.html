@@ -1,0 +1,126 @@
+---
+layout: default
+title: GPU scheduling infra
+description: How job queues, quotas, fair sharing, autoscaling, and job-level accounting help inference and training share GPUs.
+permalink: /work/gpu-scheduling-infra/
+stylesheet: /assets/css/gpu-scheduling.css
+redirect_from:
+  - /work/inference-autoscaling/
+  - /work/gpu-fair-sharing/
+  - /work/resource-sharing/
+---
+<article class="gpu-guide">
+  <header class="gpu-cover">
+    <div class="gpu-width">
+      <a href="{{ '/' | relative_url }}#work">← Selected Work</a>
+      <div class="gpu-cover-grid">
+        <div>
+          <p class="gpu-org">Luma Labs</p>
+          <h1>GPU scheduling infra</h1>
+          <p class="gpu-lede">A training job can wait hours for GPUs while inference replicas sit idle. At Luma, I work on how those workloads share capacity, how we decide whose job runs next, and how we account for the time each job uses.</p>
+        </div>
+        <nav class="gpu-contents" aria-label="On this page">
+          <a href="#priority">Job queueing and priority</a>
+          <a href="#quota">Quota management</a>
+          <a href="#fair-sharing">Budget-based fair sharing</a>
+          <a href="#autoscaling">Inference autoscaling</a>
+          <a href="#attribution">Identity and cost attribution</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <div class="gpu-width gpu-sections">
+    <section id="priority">
+      <div>
+        <h2>Job queueing and priority</h2>
+        <ul>
+          <li>A job enters the queue with a GPU request and a priority. Keeping the request pending lets the scheduler reconsider it as capacity changes.</li>
+          <li>Priority decides which eligible job gets first access. The job still needs enough compatible GPUs to run.</li>
+        </ul>
+      </div>
+      <figure>
+        <figcaption>Admission order <small>Example · 4 GPUs free</small></figcaption>
+        <div class="gpu-queue"><span>High priority <b>Urgent run · 4 GPUs</b></span><i aria-hidden="true">→</i><strong class="gpu-admit">Admit</strong></div>
+        <div class="gpu-queue"><span>Normal priority <b>Batch run · 4 GPUs</b></span><i aria-hidden="true">→</i><strong class="gpu-wait">Wait</strong></div>
+      </figure>
+    </section>
+
+    <section id="quota">
+      <div>
+        <h2>Quota management</h2>
+        <ul>
+          <li>A quota limits how many GPUs a team can hold at once. Admission checks both the team’s remaining quota and the hardware available.</li>
+          <li>A job that exceeds the available quota stays queued. When another job releases GPUs, the scheduler can check the request again.</li>
+        </ul>
+      </div>
+      <figure>
+        <figcaption>Room under a quota <small>Example · 16-GPU team limit</small></figcaption>
+        <div class="gpu-strip quota-strip" aria-hidden="true"></div>
+        <div class="gpu-key"><span><i></i>12 allocated</span><span><i class="open"></i>4 available</span></div>
+        <p>A 4-GPU request fits the quota. An 8-GPU request waits.</p>
+      </figure>
+    </section>
+
+    <section id="fair-sharing">
+      <div>
+        <h2>Budget-based fair sharing</h2>
+        <ul>
+          <li>A GPU-hour budget expresses a team’s share over time. Holding eight GPUs for an hour uses as much budget as holding one GPU for eight hours.</li>
+          <li>When eligible jobs compete at the same priority, comparing usage with each team’s budget can favor the team that has used less of its share.</li>
+        </ul>
+      </div>
+      <figure>
+        <figcaption>Share of budget used <small>Example · same accounting period</small></figcaption>
+        <div class="gpu-budget"><span>Team A</span><meter min="0" max="100" value="75" aria-label="Team A, 75 percent used"></meter><b>75%</b></div>
+        <div class="gpu-budget"><span>Team B</span><meter min="0" max="100" value="50" aria-label="Team B, 50 percent used"></meter><b>50%</b></div>
+        <p>A used 60 of 80 GPU-hours. B used 100 of 200. B has used a smaller fraction of its budget and gets the next turn in this example.</p>
+      </figure>
+    </section>
+
+    <section id="autoscaling">
+      <div>
+        <h2>Inference autoscaling</h2>
+        <ul>
+          <li>Off peak, scale down surplus inference replicas and lend the released GPUs to queued training jobs. Keep enough serving headroom for requests that arrive while a new replica starts.</li>
+          <li>As demand rises, reclaim borrowed capacity and bring inference replicas back online. The time to release a training allocation and warm a replica matters to the user waiting for a response.</li>
+        </ul>
+      </div>
+      <figure>
+        <figcaption>One pool across the day <small>Illustrative allocation · 16 GPUs</small></figcaption>
+        <fieldset class="gpu-states">
+          <legend>Choose a demand level</legend>
+          <input type="radio" name="load" id="load-peak" checked><label for="load-peak">Peak</label>
+          <input type="radio" name="load" id="load-low"><label for="load-low">Off-peak</label>
+          <input type="radio" name="load" id="load-return"><label for="load-return">Rising</label>
+          <div class="gpu-state peak"><div class="gpu-strip" style="--inference:75%" aria-hidden="true"></div><div class="gpu-key"><span><i></i>12 inference</span><span><i class="train"></i>4 training</span></div><p>Inference holds capacity for peak traffic.</p></div>
+          <div class="gpu-state low"><div class="gpu-strip" style="--inference:25%" aria-hidden="true"></div><div class="gpu-key"><span><i></i>4 inference</span><span><i class="train"></i>12 training</span></div><p>Training borrows the eight GPUs released by inference.</p></div>
+          <div class="gpu-state returning"><div class="gpu-strip" style="--inference:62.5%" aria-hidden="true"></div><div class="gpu-key"><span><i></i>10 inference</span><span><i class="train"></i>6 training</span></div><p>Inference reclaims six GPUs as traffic picks up.</p></div>
+        </fieldset>
+      </figure>
+    </section>
+
+    <section id="attribution">
+      <div>
+        <h2>User identity and cost attribution</h2>
+        <ul>
+          <li>Associate each job with its submitting user and team. Carry the job ID into allocation records so usage can be traced back to its owner.</li>
+          <li>For each allocation, multiply GPU count by elapsed hours and the applicable GPU-hour rate. Sum those charges by job, then by user or team. Allocated time includes time a job holds a GPU idle.</li>
+        </ul>
+      </div>
+      <figure>
+        <figcaption>From allocation to charge <small>Example job record</small></figcaption>
+        <div class="gpu-owner-flow" aria-label="Job ownership">
+          <span><small>Team</small>Research</span><i aria-hidden="true">→</i>
+          <span><small>User</small>Alex</span><i aria-hidden="true">→</i>
+          <span><small>Job</small>train-042</span>
+        </div>
+        <dl class="gpu-ledger">
+          <div><dt>Allocation</dt><dd>4 GPUs × 3 hours</dd></div>
+          <div><dt>Attributed usage</dt><dd>12 GPU-hours</dd></div>
+        </dl>
+        <p>At an illustrative $2 per GPU-hour, this job accounts for $24.</p>
+      </figure>
+    </section>
+  </div>
+</article>

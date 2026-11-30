@@ -4,10 +4,8 @@
   image: /assets/images/gpu.webp
   description: I built GPU Insights to trace idle GPU hours back to workloads. An inference autoscaler cut costs by 40% against the previous baseline while keeping end-to-end wait times flat. I also built a Kueue-based system that lends freed GPUs to training jobs.
   links:
-    - label: Inference autoscaling
-      url: /work/inference-autoscaling/
-    - label: GPU fair sharing
-      url: /work/gpu-fair-sharing/
+    - label: GPU scheduling infra
+      url: /work/gpu-scheduling-infra/
 
 - title: Running Ray at scale
   organization: Anyscale
