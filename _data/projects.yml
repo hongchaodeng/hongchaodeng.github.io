@@ -15,8 +15,8 @@
   links:
     - label: Ray Project
       url: https://github.com/ray-project/ray
-    - label: Terraform for Anyscale Kubernetes
-      url: https://github.com/anyscale/terraform-kubernetes-anyscale-foundation-modules
+    - label: Anyscale on Kubernetes
+      url: https://docs.anyscale.com/clouds/kubernetes
 
 - title: The Kubernetes Operator pattern
   organization: CoreOS
